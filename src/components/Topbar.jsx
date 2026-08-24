@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { MenuIcon } from './icons.jsx'
-import { api, getApiUrl } from '../api'
+import { api } from '../api'
 import { useAuth } from '../context/auth-context.js'
 
 const TITLES = [
@@ -21,8 +21,6 @@ export default function Topbar({ onMenuClick }) {
   const navigate = useNavigate()
 
   const [apiState, setApiState] = useState('checking')
-  const apiUrl = getApiUrl()
-  const host = apiUrl.replace(/^https?:\/\//, '')
 
   useEffect(() => {
     let cancelled = false
@@ -40,11 +38,7 @@ export default function Topbar({ onMenuClick }) {
   }, [])
 
   const label =
-    apiState === 'online'
-      ? `API Online · ${host}`
-      : apiState === 'offline'
-        ? `API Offline · ${host}`
-        : 'Checking API...'
+    apiState === 'online' ? 'Service Online' : apiState === 'offline' ? 'Service Offline' : 'Connecting...'
 
   return (
     <header className="topbar">
@@ -55,7 +49,7 @@ export default function Topbar({ onMenuClick }) {
       <div className="topbar-right">
         <span className={`api-pill${apiState === 'offline' ? ' down' : ''}`} title={label}>
           <span className="dot" />
-          {apiState === 'online' ? 'API Online' : apiState === 'offline' ? 'API Offline' : 'API ...'}
+          {apiState === 'online' ? 'Online' : apiState === 'offline' ? 'Offline' : '...'}
         </span>
         <Link
           to="/settings"

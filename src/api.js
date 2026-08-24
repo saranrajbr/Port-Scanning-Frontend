@@ -52,7 +52,7 @@ export async function api(path, { method = 'GET', body, auth = true } = {}) {
       body: body !== undefined ? JSON.stringify(body) : undefined,
     })
   } catch {
-    throw Object.assign(new Error('Cannot reach the backend API. Check the URL in Settings.'), { status: 0 })
+    throw Object.assign(new Error('Service is unreachable right now. Please try again later.'), { status: 0 })
   }
 
   let data = null

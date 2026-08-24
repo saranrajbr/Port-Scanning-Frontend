@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/auth-context.js'
-import BackendUrlField from '../components/BackendUrlField.jsx'
 import { LogoIcon } from '../components/icons.jsx'
 
 export default function LoginPage() {
@@ -91,8 +90,6 @@ export default function LoginPage() {
             Create one
           </Link>
         </p>
-
-        <BackendUrlField />
       </div>
     </main>
   )

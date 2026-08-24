@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import SegmentedControl from '../components/ui/SegmentedControl.jsx'
 import { useToast } from '../components/toast-context.js'
-import { api, getApiUrl, setApiUrl, writeDefaults } from '../api'
+import { writeDefaults } from '../api'
 import { useAuth } from '../context/auth-context.js'
-import { ActivityIcon, CpuIcon, ServerIcon, SettingsIcon, ShieldAlertIcon } from '../components/icons.jsx'
+import { CpuIcon, SettingsIcon } from '../components/icons.jsx'
 
 const SCAN_MODES = [
   { value: 'TCP', label: 'TCP' },
@@ -26,8 +26,6 @@ export default function SettingsPage() {
     serviceDetection: true,
     ...stored,
   })
-  const [apiUrl, setApiUrlState] = useState(getApiUrl())
-  const [testing, setTesting] = useState(false)
   const [darkMode, setDarkMode] = useState(document.documentElement.dataset.theme !== 'light')
   const [compactMode, setCompactMode] = useState(document.documentElement.dataset.compact === 'true')
 
@@ -35,24 +33,6 @@ export default function SettingsPage() {
     e.preventDefault()
     writeDefaults(config)
     toast('Scanner defaults saved', 'ok')
-  }
-
-  const saveApiUrl = () => {
-    const clean = setApiUrl(apiUrl)
-    setApiUrlState(clean)
-    toast(`API URL saved: ${clean}`, 'ok')
-  }
-
-  const testConnection = async () => {
-    setTesting(true)
-    try {
-      await api('/api/health', { auth: false })
-      toast(`Backend API is reachable at ${getApiUrl()}`, 'ok')
-    } catch (err) {
-      toast(err.message, 'err')
-    } finally {
-      setTesting(false)
-    }
   }
 
   const applyTheme = (dark) => {
@@ -72,7 +52,7 @@ export default function SettingsPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Settings</h1>
-          <p className="page-subtitle">Configure scanner defaults, backend connection and interface behavior.</p>
+          <p className="page-subtitle">Configure scanner defaults and interface behavior.</p>
         </div>
       </div>
 
@@ -167,50 +147,6 @@ export default function SettingsPage() {
         </form>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-          <section className="card form-panel" onSubmit={(e) => e.preventDefault()}>
-            <h2 className="settings-section-title">
-              <ServerIcon />
-              Backend
-            </h2>
-
-            <div className="backend-status-box" style={{ marginBottom: 18 }}>
-              <span className="stat-icon green" style={{ width: 36, height: 36 }}>
-                <ActivityIcon />
-              </span>
-              <div>
-                <div style={{ fontWeight: 700, fontSize: 14 }}>Backend API</div>
-                <div style={{ fontSize: 12.5, color: 'var(--text-3)', fontWeight: 600 }} className="mono">
-                  {apiUrl.replace(/^https?:\/\//, '')}
-                </div>
-              </div>
-              <button type="button" className="btn btn-secondary btn-sm" style={{ marginLeft: 'auto' }} onClick={testConnection} disabled={testing}>
-                {testing ? 'Testing...' : 'Test Connection'}
-              </button>
-            </div>
-
-            <form onSubmit={saveApiUrl}>
-              <div className="field">
-                <label className="field-label" htmlFor="apiUrl">
-                  API URL
-                </label>
-                <input id="apiUrl" className="input mono" value={apiUrl} onChange={(e) => setApiUrlState(e.target.value)} spellCheck="false" />
-                <p style={{ fontSize: 12.5, color: 'var(--text-3)' }}>
-                  Requests are sent to <span className="mono">{apiUrl.replace(/\/+$/, '')}/api/scan</span>. Point this at your deployed Flask backend.
-                </p>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 12 }}>
-                <button type="submit" className="btn btn-secondary">
-                  Save API URL
-                </button>
-              </div>
-            </form>
-
-            <div className="notice" style={{ marginTop: 16 }}>
-              <ShieldAlertIcon />
-              <span>The scanner engine runs server-side. Keep your API private and rate-limited.</span>
-            </div>
-          </section>
-
           <section className="card form-panel">
             <h2 className="settings-section-title">
               <CpuIcon />

@@ -6,6 +6,7 @@ import {
   FileTextIcon,
   HistoryIcon,
   ListChecksIcon,
+  LogOutIcon,
   LogoIcon,
   SettingsIcon,
 } from './icons.jsx'
@@ -21,11 +22,8 @@ const NAV_ITEMS = [
 
 export default function Sidebar({ onNavigate }) {
   const { pathname } = useLocation()
-  const { user, logout } = useAuth()
+  const { logout } = useAuth()
   const navigate = useNavigate()
-
-  const displayName = user?.username || 'user'
-  const initials = displayName.slice(0, 2).toUpperCase()
 
   const handleLogout = () => {
     logout()
@@ -60,18 +58,9 @@ export default function Sidebar({ onNavigate }) {
             Session <span className="status-strong">Authenticated</span>
           </span>
         </div>
-        <button
-          className="user-chip"
-          type="button"
-          onClick={handleLogout}
-          title="Log out"
-          aria-label={`Log out ${displayName}`}
-        >
-          <span className="avatar">{initials}</span>
-          <span className="user-meta">
-            <span className="user-name">{displayName}</span>
-            <span className="user-role">Click to log out</span>
-          </span>
+        <button className="logout-btn" type="button" onClick={handleLogout} aria-label="Log out">
+          <LogOutIcon />
+          Logout
         </button>
       </div>
     </nav>

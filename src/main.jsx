@@ -15,15 +15,20 @@ if (savedCompact === 'true') document.documentElement.dataset.compact = 'true'
 
 // GitHub Pages serves static files only: use hash routing there to keep deep links alive.
 const isGitHubPages = /github\.io$/.test(window.location.hostname)
-const Router = isGitHubPages ? HashRouter : BrowserRouter
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <ToastProvider>
       <AuthProvider>
-        <Router>
-          <App />
-        </Router>
+        {isGitHubPages ? (
+          <HashRouter>
+            <App />
+          </HashRouter>
+        ) : (
+          <BrowserRouter>
+            <App />
+          </BrowserRouter>
+        )}
       </AuthProvider>
     </ToastProvider>
   </StrictMode>,
