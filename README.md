@@ -4,7 +4,7 @@ React + Vite dashboard for the Port-Scanning platform: launch TCP / UDP / ARP / 
 
 ## Live demo
 
-https://saranrajbr.github.io/Port-Scanning-Frontend/
+https://port-scanning-frontend.vercel.app/
 
 ## Backend
 
@@ -23,6 +23,3 @@ npm install
 npm run dev
 ```
 
-## Deployment
-
-On every push to `main`, GitHub Actions builds the app and publishes it to GitHub Pages (`.github/workflows/deploy.yml`). The build uses a `/Port-Scanning-Frontend/` base path and hash routing so deep links survive static hosting.
